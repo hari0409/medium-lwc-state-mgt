@@ -24,4 +24,5 @@ export const cartStateManager = defineState(({ atom, computed, setAtom }, initia
     };
 })
 
+// Exporting a singleton
 export const cartStateSingleton = cartStateManager();

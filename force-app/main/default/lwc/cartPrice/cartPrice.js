@@ -1,7 +1,6 @@
-import { cartStateManager } from 'c/cartStateManager';
 import { LightningElement } from 'lwc';
-import {fromContext} from '@lwc/state';
+import { cartStateSingleton } from 'c/cartStateManager/cartStateManager';
 
 export default class CartPrice extends LightningElement {
-    cartState = fromContext(cartStateManager);
+    cartState = cartStateSingleton
 }
