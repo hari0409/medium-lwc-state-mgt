@@ -1,0 +1,28 @@
+<template>
+    <lightning-card>
+        <div class="slds-var-p-around_medium">
+            <!-- Product Selection -->
+            <lightning-combobox label="Select Product" value={itemHolder.product} options={productOptions}
+                data-name="product" onchange={handleChange}>
+            </lightning-combobox>
+            <!-- Quantity -->
+            <lightning-input type="number" label="Quantity" value={itemHolder.quantity} data-name="quantity"
+                onchange={handleChange} min="1">
+            </lightning-input>
+            <!-- Add Button -->
+            <lightning-button label="Add to Cart" variant="brand" class="slds-var-m-top_small" onclick={handleAdd}>
+            </lightning-button>
+        </div>
+        <div class="slds-var-m-around_medium">
+            <template for:each={cartState.value.cartItems} for:item="item">
+                <div key={item.guid}>
+                    Id: {item.guid}
+                    Name: {item.product}
+                    Price: {item.price}
+                    Quantity: {item.quantity}
+                    Total Price: {item.quantity * item.price}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
